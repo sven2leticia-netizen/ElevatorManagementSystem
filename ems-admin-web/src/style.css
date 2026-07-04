@@ -18,6 +18,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background: #f5f7fb;
 }
 
 #app {
@@ -29,13 +30,253 @@ body {
   padding: 24px;
 }
 
+.admin-layout {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.admin-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  border-right: 1px solid rgba(148, 163, 184, 0.18);
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.admin-brand {
+  display: flex;
+  height: 64px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.admin-brand strong {
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.admin-brand span {
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.admin-menu.el-menu {
+  flex: 1;
+  border-right: 0;
+  background: transparent;
+  --el-menu-bg-color: transparent;
+  --el-menu-hover-bg-color: rgba(20, 184, 166, 0.12);
+  --el-menu-active-color: #ffffff;
+  --el-menu-text-color: #cbd5e1;
+}
+
+.admin-menu .el-menu-item {
+  height: 44px;
+  margin: 4px 10px;
+  border-radius: 6px;
+  color: #cbd5e1;
+}
+
+.admin-menu .el-menu-item.is-active {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.admin-workspace {
+  min-width: 0;
+}
+
+.admin-header {
+  display: flex;
+  height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+  padding: 0 24px;
+}
+
+.admin-header h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.admin-userbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #475569;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.admin-main {
+  min-width: 0;
+  padding: 20px;
+}
+
+.content-panel {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 18px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.section-heading p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.master-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbar-keyword {
+  width: 240px;
+}
+
+.toolbar-status {
+  width: 140px;
+}
+
+.master-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
-  margin-top: 20px;
+  margin-top: 0;
 }
 
 .metric-card {
   min-height: 96px;
+}
+
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.form-grid .full-row {
+  grid-column: 1 / -1;
+}
+
+.form-grid .el-select,
+.form-grid .el-date-editor.el-input,
+.form-grid .el-input-number {
+  width: 100%;
+}
+
+.pagination-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.el-dialog {
+  max-width: calc(100vw - 28px);
+}
+
+@media (max-width: 860px) {
+  .admin-layout {
+    display: block;
+  }
+
+  .admin-sidebar {
+    width: 100% !important;
+    min-height: auto;
+  }
+
+  .admin-menu.el-menu {
+    display: flex;
+    overflow-x: auto;
+    padding: 6px 8px;
+  }
+
+  .admin-menu .el-menu-item {
+    flex: 0 0 auto;
+  }
+
+  .admin-header {
+    height: auto;
+    min-height: 64px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 16px;
+  }
+
+  .admin-main {
+    padding: 14px;
+  }
+
+  .content-panel {
+    padding: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-keyword,
+  .toolbar-status {
+    width: 100%;
+  }
+
+  .master-toolbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+
+  .pagination-bar {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
 }
