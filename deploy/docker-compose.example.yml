@@ -1,0 +1,28 @@
+services:
+  ems-server:
+    image: ems-server:latest
+    container_name: ems-server
+    restart: unless-stopped
+    environment:
+      EMS_DB_URL: ${EMS_DB_URL}
+      EMS_DB_USERNAME: ${EMS_DB_USERNAME}
+      EMS_DB_PASSWORD: ${EMS_DB_PASSWORD}
+      EMS_REDIS_HOST: ${EMS_REDIS_HOST}
+      EMS_REDIS_PORT: ${EMS_REDIS_PORT:-6379}
+      EMS_REDIS_PASSWORD: ${EMS_REDIS_PASSWORD}
+      EMS_FILE_STORAGE_PROVIDER: ${EMS_FILE_STORAGE_PROVIDER}
+      EMS_FILE_STORAGE_BUCKET: ${EMS_FILE_STORAGE_BUCKET}
+      EMS_FILE_STORAGE_ENDPOINT: ${EMS_FILE_STORAGE_ENDPOINT}
+      EMS_FILE_STORAGE_ACCESS_KEY: ${EMS_FILE_STORAGE_ACCESS_KEY}
+      EMS_FILE_STORAGE_SECRET_KEY: ${EMS_FILE_STORAGE_SECRET_KEY}
+    ports:
+      - "8080:8080"
+
+  ems-admin-web:
+    image: ems-admin-web:latest
+    container_name: ems-admin-web
+    restart: unless-stopped
+    depends_on:
+      - ems-server
+    ports:
+      - "80:80"

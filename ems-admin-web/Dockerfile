@@ -1,0 +1,4 @@
+FROM nginx:1.27-alpine
+
+COPY ems-admin-web/dist/ /usr/share/nginx/html/
+COPY deploy/nginx/default.conf /etc/nginx/conf.d/default.conf
